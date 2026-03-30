@@ -12,18 +12,18 @@
 			<div class="thumbnails">
 				<div class="pro-image">
 					<a
-						th:href="@{|/assets/images/imageProduct/${inforProduct.image1}|}"
+						th:href="${#strings.isEmpty(inforProduct.image1)} ? @{/assets/images/imageProduct/banner-1.jpg} : @{|/assets/images/imageProduct/${inforProduct.image1}|}"
 						title="Microwaves" class="thumbnail"> <img
-						th:src="@{|/assets/images/imageProduct/${inforProduct.image1}|}"
+						th:src="${#strings.isEmpty(inforProduct.image1)} ? @{/assets/images/imageProduct/banner-1.jpg} : @{|/assets/images/imageProduct/${inforProduct.image1}|}"
 						title="Microwaves" id="zoom" alt="Microwaves"
-						th:data-zoom-image="@{|/assets/images/imageProduct/${inforProduct.image1}|}" />
+						th:data-zoom-image="${#strings.isEmpty(inforProduct.image1)} ? @{/assets/images/imageProduct/banner-1.jpg} : @{|/assets/images/imageProduct/${inforProduct.image1}|}" />
 					</a>
 				</div>
 
 				<div class="product-additional">
 					<div id="additional-carousel"
 						class="owl-carousel owl-theme clearfix">
-						<div class="image-additional">
+						<div class="image-additional" th:if="${!#strings.isEmpty(inforProduct.image1)}">
 							<a
 								th:href="@{|/assets/images/imageProduct/${inforProduct.image1}|}"
 								title="Microwaves" class="elevatezoom-gallery"
@@ -34,7 +34,7 @@
 								title="Microwaves" alt="Microwaves" width="80" height="80" />
 							</a>
 						</div>
-						<div class="image-additional">
+						<div class="image-additional" th:if="${!#strings.isEmpty(inforProduct.image2)}">
 							<a
 								th:href="@{|/assets/images/imageProduct/${inforProduct.image2}|}"
 								title="Microwaves" class="elevatezoom-gallery"
@@ -45,7 +45,7 @@
 								title="Microwaves" alt="Microwaves" width="80" height="80" />
 							</a>
 						</div>
-						<div class="image-additional">
+						<div class="image-additional" th:if="${!#strings.isEmpty(inforProduct.image3)}">
 							<a
 								th:href="@{|/assets/images/imageProduct/${inforProduct.image3}|}"
 								title="Microwaves" class="elevatezoom-gallery"
@@ -56,7 +56,7 @@
 								title="Microwaves" alt="Microwaves" width="80" height="80" />
 							</a>
 						</div>
-						<div class="image-additional">
+						<div class="image-additional" th:if="${!#strings.isEmpty(inforProduct.image4)}">
 							<a
 								th:href="@{|/assets/images/imageProduct/${inforProduct.image4}|}"
 								title="Microwaves" class="elevatezoom-gallery"
@@ -67,7 +67,7 @@
 								title="Microwaves" alt="Microwaves" width="80" height="80" />
 							</a>
 						</div>
-						<div class="image-additional">
+						<div class="image-additional" th:if="${!#strings.isEmpty(inforProduct.image5)}">
 							<a
 								th:href="@{|/assets/images/imageProduct/${inforProduct.image5}|}"
 								title="Microwaves" class="elevatezoom-gallery"

@@ -90,23 +90,47 @@ public class DetailProductController {
 		return product;
 	}
 
-	@ModelAttribute("listProductRelated")
-	public List<ShowProduct> listProductRelated(@PathVariable("nameSearch") String nameSearch) {
-		Product product = productService.getProductByNameSearch(nameSearch);
-		List<Product> list = productService.getListProductRelated(product.getCategory().getId());
+//	@ModelAttribute("listProductRelated")
+//	public List<ShowProduct> listProductRelated(@PathVariable("nameSearch") String nameSearch) {
+//		Product product = productService.getProductByNameSearch(nameSearch);
+//		List<Product> list = productService.getListProductRelated(product.getCategory().getId());
+//
+//		List<ShowProduct> listProduct = new ArrayList<ShowProduct>();
+//
+//		for (Product item : list) {
+//			ShowProduct showProduct = new ShowProduct();
+//			int totalStar = commentService.getAllStarCommentByProductNameSearch(item.getNamesearch());
+//			showProduct.setProduct(item);
+//			showProduct.setTotalStar(totalStar);
+//			listProduct.add(showProduct);
+//		}
+//
+//		return listProduct;
+//	}
+@ModelAttribute("listProductRelated")
+public List<ShowProduct> listProductRelated(@PathVariable("nameSearch") String nameSearch) {
+	Product product = productService.getProductByNameSearch(nameSearch);
 
-		List<ShowProduct> listProduct = new ArrayList<ShowProduct>();
-
-		for (Product item : list) {
-			ShowProduct showProduct = new ShowProduct();
-			int totalStar = commentService.getAllStarCommentByProductNameSearch(item.getNamesearch());
-			showProduct.setProduct(item);
-			showProduct.setTotalStar(totalStar);
-			listProduct.add(showProduct);
-		}
-
-		return listProduct;
+	// BƯỚC 1: KIỂM TRA NULL AN TOÀN
+	if (product == null || product.getCategory() == null) {
+		return new ArrayList<ShowProduct>(); // Trả về danh sách trống nếu không có loại hàng
 	}
+
+	// BƯỚC 2: CHỈ LẤY ID KHI ĐÃ CHẮC CHẮN CATEGORY KHÁC NULL
+	List<Product> list = productService.getListProductRelated(product.getCategory().getId());
+
+	List<ShowProduct> listProduct = new ArrayList<ShowProduct>();
+
+	for (Product item : list) {
+		ShowProduct showProduct = new ShowProduct();
+		int totalStar = commentService.getAllStarCommentByProductNameSearch(item.getNamesearch());
+		showProduct.setProduct(item);
+		showProduct.setTotalStar(totalStar);
+		listProduct.add(showProduct);
+	}
+
+	return listProduct;
+}
 
 	@ModelAttribute("countComment")
 	public int countComment(@PathVariable("nameSearch") String nameSearch) {

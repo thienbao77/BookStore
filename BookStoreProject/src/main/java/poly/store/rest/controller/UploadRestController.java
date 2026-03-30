@@ -2,12 +2,11 @@ package poly.store.rest.controller;
 
 import java.io.File;
 
-import javax.websocket.server.PathParam;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -24,7 +23,10 @@ public class UploadRestController {
 	UploadService uploadService;
 
 	@PostMapping("/rest/upload/{folder}")
-	public JsonNode upload(@PathParam("file") MultipartFile file, @PathVariable("folder") String folder) {
+	public JsonNode upload(@RequestParam("file") MultipartFile file, @PathVariable("folder") String folder) {
+		if (file == null || file.isEmpty()) {
+			throw new RuntimeException("Upload file is empty");
+		}
 		File savedFile = uploadService.save(file, folder);
 //		System.out.println("duong dan file: " + savedFile);
 		ObjectMapper mapper = new ObjectMapper();

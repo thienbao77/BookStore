@@ -83,11 +83,11 @@ public class ProductServiceImp implements ProductService {
 		product.setQuality(productModel.getQuality());
 		product.setDescription(productModel.getDescription());
 		product.setSpecification(productModel.getSpecification());
-		product.setImage1(productModel.getImage1());
-		product.setImage2(productModel.getImage2());
-		product.setImage3(productModel.getImage3());
-		product.setImage4(productModel.getImage4());
-		product.setImage5(productModel.getImage5());
+		product.setImage1(normalizeImageName(productModel.getImage1()));
+		product.setImage2(normalizeImageName(productModel.getImage2()));
+		product.setImage3(normalizeImageName(productModel.getImage3()));
+		product.setImage4(normalizeImageName(productModel.getImage4()));
+		product.setImage5(normalizeImageName(productModel.getImage5()));
 		product.setActive(productModel.isActive());
 		product.setNamesearch(productModel.getNameSearch());
 		product.setCreateday(timestamp.toString());
@@ -139,11 +139,11 @@ public class ProductServiceImp implements ProductService {
 		product.setQuality(productModel.getQuality());
 		product.setDescription(productModel.getDescription());
 		product.setSpecification(productModel.getSpecification());
-		product.setImage1(productModel.getImage1());
-		product.setImage2(productModel.getImage2());
-		product.setImage3(productModel.getImage3());
-		product.setImage4(productModel.getImage4());
-		product.setImage5(productModel.getImage5());
+		product.setImage1(normalizeImageName(productModel.getImage1()));
+		product.setImage2(normalizeImageName(productModel.getImage2()));
+		product.setImage3(normalizeImageName(productModel.getImage3()));
+		product.setImage4(normalizeImageName(productModel.getImage4()));
+		product.setImage5(normalizeImageName(productModel.getImage5()));
 		product.setActive(productModel.isActive());
 		product.setNamesearch(productModel.getNameSearch());
 		product.setUpdateday(timestamp.toString());
@@ -330,7 +330,11 @@ public class ProductServiceImp implements ProductService {
 
 	@Override
 	public Product getProductByNameSearch(String nameSearch) {
-		return productDao.getProductByNameSearch(nameSearch);
+		List<Product> products = productDao.getProductByNameSearch(nameSearch);
+		if (products == null || products.isEmpty()) {
+			return null;
+		}
+		return products.get(0);
 	}
 
 	@Override
@@ -340,7 +344,10 @@ public class ProductServiceImp implements ProductService {
 
 	@Override
 	public void updateView(String nameSearch) {
-		Product product = productDao.getProductByNameSearch(nameSearch);
+		Product product = getProductByNameSearch(nameSearch);
+		if (product == null) {
+			return;
+		}
 		int view = product.getViews();
 		product.setViews(view + 1);
 		productDao.save(product);
@@ -354,6 +361,17 @@ public class ProductServiceImp implements ProductService {
 	@Override
 	public List<Product> getListProductSales() {
 		return productDao.getListProductSales();
+	}
+
+	private String normalizeImageName(String imageName) {
+		if (imageName == null) {
+			return "banner-1.jpg";
+		}
+		String value = imageName.trim();
+		if (value.isEmpty() || "undefined".equalsIgnoreCase(value) || "null".equalsIgnoreCase(value)) {
+			return "banner-1.jpg";
+		}
+		return value;
 	}
 
 }

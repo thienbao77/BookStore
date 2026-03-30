@@ -16,7 +16,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import poly.store.entity.Product;
-import poly.store.model.StatisticalProductDay;
 
 /**
  * Class thuc hien truy van thong tin bang Product trong database
@@ -43,8 +42,8 @@ public interface ProductDao extends JpaRepository<Product, Integer>{
 	@Query("SELECT p FROM Product p WHERE p.category.Namesearch LIKE ?1 AND p.Deleteday = null")
 	List<Product> getListDemo(String nameSearch);
 	
-	@Query("SELECT p FROM Product p WHERE p.Deleteday = null AND p.Namesearch LIKE ?1")
-	Product getProductByNameSearch(String nameSearch);
+	@Query("SELECT p FROM Product p WHERE p.Namesearch = ?1 AND (p.Deleteday is null OR p.Deleteday = '') ORDER BY p.id DESC")
+	List<Product> getProductByNameSearch(String nameSearch);
 	
 	@Query(value="SELECT TOP(10) * FROM Products WHERE DeleteDay is NULL and Active = 1 and Cate_Id = ?1 ORDER BY Views DESC", nativeQuery = true)
 	List<Product> getListProductRelated(int manuId);
